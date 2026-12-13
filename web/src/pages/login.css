@@ -1,0 +1,131 @@
+/* Tout est limité à .login-page pour ne pas casser .field, .btn, .error du reste de l'app */
+.login-page {
+  --asphalt: #11161d;
+  --line: #f4f5f2;
+  --amber: #f5b52e;
+  --amber-dark: #d99a14;
+  --muted-c: #5d6673;
+  --danger: #c0392b;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 48px;
+  padding: clamp(24px, 6vw, 80px);
+  box-sizing: border-box;
+  color: var(--line);
+  text-align: left;
+  font-family: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Photo : /public/voiture.jpeg */
+  background:
+    linear-gradient(100deg, rgba(31, 39, 50, 0.88) 0%, rgba(17,22,29,.55) 55%, rgba(17,22,29,.35) 100%),
+    linear-gradient(to top, #11161d 0%, rgba(17,22,29,0) 18%),
+    url("/voiture.jpeg") 50% 85% / cover no-repeat,
+    #11161d;
+}
+
+.login-intro { max-width: 520px; }
+.login-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 20px; margin-bottom: 40px;
+}
+.login-intro h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.12; font-weight: 700; letter-spacing: -0.02em;
+  margin: 0 0 18px; color: var(--line);
+}
+.login-intro p {
+  margin: 0; max-width: 44ch; font-size: 17px; line-height: 1.6;
+  color: rgba(244,245,242,.82);
+}
+
+/* Carte */
+.login-page .login-card {
+  justify-self: end; width: 100%; max-width: 430px; box-sizing: border-box;
+  padding: 36px 32px; border-radius: 20px;
+  background: rgba(255,255,255,.94); color: var(--asphalt);
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 0;
+}
+.login-page .login-card h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.01em; color: var(--asphalt); text-align: left; }
+.login-page .login-sub { margin: 0 0 26px; font-size: 15px; color: var(--muted-c); text-align: left !important; }
+
+/* Champs */
+.login-page .field { display: block; margin-bottom: 18px; font-size: inherit; }
+.login-page .field > span { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--asphalt); }
+.login-page .field input {
+  width: 100%; box-sizing: border-box; padding: 13px 14px;
+  font: inherit; font-size: 15px; color: var(--asphalt);
+  background: #fff; border: 1.5px solid #d5dae1; border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.login-page .field input::placeholder { color: #9aa3af; }
+.login-page .field input:focus {
+  outline: none; border-color: var(--amber-dark);
+  box-shadow: 0 0 0 4px rgba(245,181,46,.25);
+}
+.login-page .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Mot de passe + œil */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 52px !important; }
+.login-page .pw-toggle {
+  position: absolute; right: 4px; top: 4px; bottom: 4px; width: 44px; height: auto;
+  padding: 0; display: grid; place-items: center;
+  color: var(--muted-c); background: transparent; border: 0; border-radius: 8px;
+  transform: none; cursor: pointer; transition: color .2s;
+}
+.login-page .pw-toggle:hover { color: var(--asphalt); background: transparent; }
+.login-page .pw-toggle:focus-visible { outline: 3px solid var(--amber-dark); outline-offset: -3px; }
+
+/* Erreur + bouton */
+.login-page .error {
+  margin: 0 0 16px; padding: 10px 12px; font-size: 14px;
+  color: var(--danger); background: #fdecea; border-radius: 8px;
+}
+.login-page .btn {
+  width: 100%; padding: 14px; font: inherit; font-size: 16px; font-weight: 700;
+  color: var(--asphalt); background: var(--amber); border: 0; border-radius: 10px;
+  cursor: pointer; transition: background .2s, transform .1s;
+}
+.login-page .btn:hover:not(:disabled) { background: var(--amber-dark); }
+.login-page .btn:active:not(:disabled) { transform: translateY(1px); }
+.login-page .btn:disabled { opacity: .65; cursor: wait; }
+.login-page .btn:focus-visible { outline: 3px solid var(--asphalt); outline-offset: 2px; }
+
+/* Liens du bas */
+.login-page .login-foot {
+  margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--muted-c);
+}
+.login-page .login-foot a { color: var(--asphalt); font-weight: 600; text-underline-offset: 3px; }
+.login-page .login-foot a:hover { color: var(--amber-dark); }
+.login-page .login-linkbtn {
+  display: block; box-sizing: border-box; text-align: center; text-decoration: none; margin-top: 8px;
+}
+
+/* Carte d'inscription : plus large et plus compacte */
+.login-page .register-card { max-width: 540px; padding: 28px 30px; }
+.login-page .register-card .field { margin-bottom: 14px; }
+.login-page .register-card .field input { padding: 11px 14px; }
+.login-page .register-card .login-sub { margin-bottom: 20px; }
+.login-page .register-card .login-foot { margin-top: 16px; }
+
+/* Tablette / mobile */
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr; gap: 28px; align-content: center;
+    background:
+      linear-gradient(180deg, rgba(42, 51, 64, 0.8), rgba(28, 35, 44, 0.6)),
+      linear-gradient(to top, #11161d 0%, rgba(17,22,29,0) 18%),
+      url("/voiture.jpeg") 50% 85% / cover no-repeat,
+      #11161d;
+  }
+  .login-brand { margin-bottom: 20px; }
+  .login-page .login-card { justify-self: center; padding: 28px 22px; }
+}
+
+@media (max-width: 480px) {
+  .login-page .field-row { grid-template-columns: 1fr; }
+}

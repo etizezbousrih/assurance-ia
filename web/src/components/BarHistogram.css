@@ -1,0 +1,188 @@
+.colab-hist-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.colab-hist-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.colab-hist-titles {
+  min-width: 0;
+}
+
+.colab-hist-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.colab-hist-sub {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.colab-hist-max {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.colab-hist-body {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Axe Y */
+.colab-y-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 22px;
+  user-select: none;
+}
+
+.colab-y-spacer {
+  height: 20px; /* Même hauteur que .colab-values-row */
+}
+
+.colab-y-ticks {
+  height: 145px; /* Même hauteur que .colab-bars-stage */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-align: right;
+  line-height: 1;
+}
+
+.colab-x-spacer {
+  height: 36px; /* Même hauteur que .colab-x-row */
+}
+
+/* Zone graphique */
+.colab-plot-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.colab-values-row {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.colab-value-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.colab-bars-stage {
+  position: relative;
+  height: 145px;
+  min-width: 0;
+}
+
+.colab-gridlines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.colab-gridlines span {
+  display: block;
+  width: 100%;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.colab-gridlines span.colab-zero-line {
+  border-top: 1.5px solid #cbd5e1;
+}
+
+.colab-bars-row {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.colab-bar-col {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.colab-bar-rect {
+  width: 62%;
+  max-width: 28px;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.25s ease, transform 0.15s ease;
+}
+
+.colab-bar-col:hover .colab-bar-rect {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+.colab-x-row {
+  height: 36px;
+  margin-top: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.colab-x-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.12;
+  overflow-wrap: normal;
+  word-break: normal;
+}

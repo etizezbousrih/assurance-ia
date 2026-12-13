@@ -1,0 +1,68 @@
+# ===== Secrets : ne JAMAIS publier =====
+.env
+*.env
+!.env.example
+backend/.env
+web/.env
+web/.env.local
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+
+# ===== Données personnelles envoyées par les utilisateurs (CIN, permis, cartes grises, photos) =====
+media/
+backend/media/
+Assurance/backend/media/
+
+# ===== Python / Django =====
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.sqlite3
+*.log
+staticfiles/
+
+# ===== Web (React / Vite) =====
+node_modules/
+dist/
+.vite/
+
+# ===== Mobile (Flutter) =====
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+**/android/.gradle/
+**/android/local.properties
+**/android/captures/
+**/ios/Pods/
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+
+# ===== SDK Flutter cloné dans le projet (plusieurs centaines de Mo) =====
+/flutter/
+/Assurance/flutter/
+
+# ===== Service IA : modèles entraînés (lourds, à partager par Drive ou Release) =====
+ai-service/venv/
+*.pt
+*.onnx
+*.weights
+
+# ===== Archives et fichiers lourds =====
+*.rar
+*.zip
+*.7z
+*.docx.bak
+
+# ===== Éditeurs et système =====
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+build.log

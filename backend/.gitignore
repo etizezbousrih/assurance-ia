@@ -1,0 +1,27 @@
+# Environnement virtuel Python
+venv/
+.venv/
+
+# Secrets (mot de passe PostgreSQL, clé secrète)
+.env
+
+# Fichiers Python générés
+__pycache__/
+*.pyc
+*.pyo
+
+# Base SQLite par défaut de Django (on utilise PostgreSQL)
+db.sqlite3
+
+# Fichiers envoyés par les utilisateurs (photos, CIN, permis)
+media/
+
+# Fichiers statiques collectés
+staticfiles/
+
+# VS Code et système
+.vscode/
+.DS_Store
+Thumbs.db
+# Fichiers temporaires Microsoft Office
+~$*

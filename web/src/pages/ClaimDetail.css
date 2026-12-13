@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Parcours de l'expert : Estimation -> Rendez-vous -> Décision et signature
+   Toutes les classes sont préfixées « xp- » pour ne pas entrer en conflit
+   avec ClaimDetail.css.
+   ========================================================================== */
+
+.xp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 4px;
+}
+
+.xp-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f172a;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.xp-step:hover { border-color: #93c5fd; }
+.xp-step:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 2px; }
+
+.xp-step-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #475569;
+}
+.xp-step.is-done .xp-step-num { background: #15803d; color: #fff; }
+.xp-step.is-optional .xp-step-num { background: #dbeafe; color: #1d4ed8; }
+
+.xp-step strong { display: block; font-size: 14px; }
+.xp-step small { color: #64748b; font-size: 12.5px; }
+.xp-step.is-done small { color: #15803d; }
+
+/* ---------- Sections ---------- */
+
+.xp-section { margin-top: 18px; scroll-margin-top: 16px; }
+
+.xp-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.xp-section-head h2 { margin: 0; }
+.xp-section-head p { margin: 4px 0 0; color: #64748b; font-size: 14px; max-width: 70ch; }
+.xp-section-head .xp-step-num { margin-top: 2px; }
+
+.xp-pill {
+  margin-left: auto;
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #fef3c7;
+  color: #b45309;
+  white-space: nowrap;
+}
+.xp-pill.is-done { background: #dcfce7; color: #15803d; }
+.xp-pill.is-info { background: #dbeafe; color: #1d4ed8; }
+
+/* ---------- Messages ---------- */
+
+.xp-alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 12px 0;
+  border: 1px solid transparent;
+}
+.xp-alert.is-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.xp-alert.is-ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+/* ---------- 1. Estimation ---------- */
+
+.xp-kpis {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 12px;
+}
+.xp-kpi {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #f8fafc;
+}
+.xp-kpi.is-main { background: #eff6ff; border-color: #bfdbfe; }
+.xp-kpi-label { color: #64748b; font-size: 13px; }
+.xp-kpi-value { font-size: 26px; font-weight: 700; margin: 4px 0 2px; color: #0f172a; }
+.xp-kpi.is-main .xp-kpi-value { color: #1d4ed8; font-size: 30px; }
+.xp-kpi-sub { color: #64748b; font-size: 13px; }
+
+.xp-lines { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.xp-lines th {
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.xp-lines td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; }
+.xp-lines td:last-child, .xp-lines th:last-child { text-align: right; }
+.xp-lines tfoot td { font-weight: 700; border-bottom: 0; }
+
+.xp-amount {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+}
+.xp-amount label { display: block; font-weight: 600; margin-bottom: 6px; }
+.xp-amount input[type='number'] { font-size: 20px; font-weight: 700; width: 100%; }
+.xp-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.xp-quick .btn { padding-inline: 10px; }
+
+.xp-gauge-title { font-weight: 600; margin-bottom: 2px; }
+.xp-gauge {
+  position: relative;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  margin: 38px 0 8px;
+}
+.xp-gauge-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 6px;
+  background: #93c5fd;
+  border-radius: 999px;
+}
+.xp-gauge-mark {
+  position: absolute;
+  top: -7px;
+  width: 4px;
+  height: 24px;
+  background: #0f172a;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+.xp-gauge-mark span {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #0f172a;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.xp-gauge-scale { display: flex; justify-content: space-between; font-size: 12.5px; color: #64748b; }
+.xp-gauge-msg { margin-top: 10px; font-size: 14px; font-weight: 600; }
+.xp-gauge-msg.is-ok { color: #15803d; }
+.xp-gauge-msg.is-warn { color: #b45309; }
+.xp-gauge-msg.is-empty { color: #64748b; font-weight: 400; }
+
+/* ---------- 2. Rendez-vous ---------- */
+
+.xp-appt-list { display: grid; gap: 10px; }
+.xp-appt-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  border-radius: 12px;
+}
+.xp-appt-card.is-editing { border-color: #93c5fd; background: #eff6ff; }
+.xp-appt-date { font-size: 17px; font-weight: 700; }
+.xp-appt-loc { color: #475569; font-size: 14px; margin-top: 2px; }
+.xp-appt-card .btn { margin-left: auto; }
+
+.xp-appt-form {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.xp-appt-form label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.xp-appt-form input { width: 100%; }
+.xp-appt-actions { display: flex; gap: 8px; }
+.xp-appt-note { color: #64748b; font-size: 13px; margin: 10px 0 0; }
+
+/* ---------- 3. Décision et signature ---------- */
+
+.xp-sign-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+}
+.xp-sign-grid textarea { width: 100%; min-height: 140px; }
+.xp-textarea-tools { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+
+.xp-signed {
+  margin-bottom: 14px;
+}
+
+.xp-checklist {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 14px;
+}
+.xp-checklist li { display: flex; gap: 8px; align-items: baseline; }
+.xp-check-mark { font-weight: 700; width: 18px; flex: none; color: #94a3b8; }
+.xp-checklist .is-ok .xp-check-mark { color: #15803d; }
+.xp-checklist .is-warn .xp-check-mark { color: #b45309; }
+.xp-checklist small { color: #64748b; }
+
+.xp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+.xp-send { font-size: 15px; padding: 11px 22px; }
+.xp-send[disabled] { opacity: 0.55; cursor: not-allowed; }
+.xp-missing { width: 100%; color: #b45309; font-size: 13.5px; margin: 0; }
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 900px) {
+  .xp-steps,
+  .xp-kpis,
+  .xp-amount,
+  .xp-sign-grid,
+  .xp-appt-form,
+  .xp-checklist { grid-template-columns: 1fr; }
+  .xp-pill { margin-left: 0; }
+  .xp-section-head { flex-wrap: wrap; }
+  .xp-appt-card { flex-wrap: wrap; }
+}
